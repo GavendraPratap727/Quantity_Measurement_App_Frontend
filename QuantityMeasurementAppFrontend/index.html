@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantity Measurement App - Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">⚖️ QuantityMeasure</div>
+            <ul class="nav-menu">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="landing-container">
+        <div class="hero-section">
+            <h1 class="hero-title">Welcome to QuantityMeasure</h1>
+            <p class="hero-subtitle">Convert and measure quantities with ease</p>
+            <p class="hero-description">
+                A powerful tool for unit conversion and quantity measurement operations. 
+                Convert between different measurement units instantly and track your history.
+            </p>
+            <button class="btn btn-primary btn-large" onclick="goToLogin()">Get Started</button>
+        </div>
+
+        <section id="features" class="features-section">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📏</div>
+                    <h3>Length Conversion</h3>
+                    <p>Convert between meters, feet, inches, kilometers, miles and more</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚖️</div>
+                    <h3>Weight Conversion</h3>
+                    <p>Easily convert grams, kilograms, pounds, ounces and other units</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌡️</div>
+                    <h3>Temperature Conversion</h3>
+                    <p>Convert between Celsius, Fahrenheit, and Kelvin scales</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💧</div>
+                    <h3>Volume Conversion</h3>
+                    <p>Convert liters, milliliters, gallons, cups and more</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Quick Operations</h3>
+                    <p>Perform instant conversions with intuitive interface</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>History Tracking</h3>
+                    <p>Keep track of all your conversions (Logged in users only)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <h2>About QuantityMeasure</h2>
+            <p>
+                QuantityMeasure is a comprehensive unit conversion application designed to make 
+                quantity measurement simple and accurate. Whether you're a student, professional, 
+                or just need quick conversions, our app has you covered.
+            </p>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 QuantityMeasure. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        function goToLogin() {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

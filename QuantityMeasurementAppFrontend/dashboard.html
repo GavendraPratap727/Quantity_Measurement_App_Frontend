@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Quantity Measurement App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">⚖️ QuantityMeasure</div>
+            <div class="nav-actions">
+                <span id="user-info" class="user-info"></span>
+                <button class="btn btn-secondary btn-small" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#add" class="menu-item active" onclick="switchTab(event, 'add')">➕ Add</a></li>
+                <li><a href="#subtract" class="menu-item" onclick="switchTab(event, 'subtract')">➖ Subtract</a></li>
+                <li><a href="#divide" class="menu-item" onclick="switchTab(event, 'divide')">➗ Divide</a></li>
+                <li><a href="#compare" class="menu-item" onclick="switchTab(event, 'compare')">⚖️ Compare</a></li>
+                <li><a href="#convert" class="menu-item" onclick="switchTab(event, 'convert')">🔄 Convert</a></li>
+                <li><a href="#history" class="menu-item" id="history-menu" onclick="switchTab(event, 'history')">� History</a></li>
+            </ul>
+        </div>
+
+        <div class="dashboard-content">
+            <!-- Add Section -->
+            <section id="add" class="dashboard-section active">
+                <h2>➕ Add Units</h2>
+                <div class="operations-grid">
+                    <div class="operation-card">
+                        <h3>Add Two Values</h3>
+                        <div class="operation-form">
+                            <div class="form-group">
+                                <label>Measurement Type</label>
+                                <select id="add-type" onchange="updateUnitOptions('add')">
+                                    <option value="length">Length</option>
+                                    <option value="weight">Weight</option>
+                                    <option value="temperature">Temperature</option>
+                                    <option value="volume">Volume</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Value 1</label>
+                                    <input type="number" id="add-value1" placeholder="Enter value" step="0.01">
+                                </div>
+                                <div class="form-group">
+                                    <label>Unit</label>
+                                    <select id="add-unit1"></select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Value 2</label>
+                                    <input type="number" id="add-value2" placeholder="Enter value" step="0.01">
+                                </div>
+                                <div class="form-group">
+                                    <label>Unit</label>
+                                    <select id="add-unit2"></select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Result Unit</label>
+                                <select id="add-result-unit"></select>
+                            </div>
+                            <button class="btn btn-primary" onclick="calculateAdd()">Add</button>
+                            <div class="result">
+                                <p id="add-result"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subtract Section -->
+            <section id="subtract" class="dashboard-section">
+                <h2>➖ Subtract Units</h2>
+                <div class="operations-grid">
+                    <div class="operation-card">
+                        <h3>Subtract Two Values</h3>
+                        <div class="operation-form">
+                            <div class="form-group">
+                                <label>Measurement Type</label>
+                                <select id="subtract-type" onchange="updateUnitOptions('subtract')">
+                                    <option value="length">Length</option>
+                                    <option value="weight">Weight</option>
+                                    <option value="temperature">Temperature</option>
+                                    <option value="volume">Volume</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Value 1</label>
+                                    <input type="number" id="subtract-value1" placeholder="Enter value" step="0.01">
+                                </div>
+                                <div class="form-group">
+                                    <label>Unit</label>
+                                    <select id="subtract-unit1"></select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Value 2</label>
+                                    <input type="number" id="subtract-value2" placeholder="Enter value" step="0.01">
+                                </div>
+                                <div class="form-group">
+                                    <label>Unit</label>
+                                    <select id="subtract-unit2"></select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Result Unit</label>
+                                <select id="subtract-result-unit"></select>
+                            </div>
+                            <button class="btn btn-primary" onclick="calculateSubtract()">Subtract</button>
+                            <div class="result">
+                                <p id="subtract-result"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Divide Section -->
+            <section id="divide" class="dashboard-section">
+                <h2>➗ Divide Units</h2>
+                <div class="operations-grid">
+                    <div class="operation-card">
+                        <h3>Divide Two Values</h3>
+                        <div class="operation-form">
+                            <div class="form-group">
+                                <label>Measurement Type</label>
+                                <select id="divide-type" onchange="updateUnitOptions('divide')">
+                                    <option value="length">Length</option>
+                                    <option value="weight">Weight</option>
+                                    <option value="temperature">Temperature</option>
+                                    <option value="volume">Volume</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Numerator</label>
+                                    <input type="number" id="divide-value1" placeholder="Enter numerator" step="0.01">
+                                </div>
+                                <div class="form-group">
+                                    <label>Unit</label>
+                                    <select id="divide-unit1"></select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Denominator</label>
+                                    <input type="number" id="divide-value2" placeholder="Enter denominator" step="0.01">
+                                </div>
+                                <div class="form-group">
+                                    <label>Unit</label>
+                                    <select id="divide-unit2"></select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Result Unit</label>
+                                <select id="divide-result-unit"></select>
+                            </div>
+                            <button class="btn btn-primary" onclick="calculateDivide()">Divide</button>
+                            <div class="result">
+                                <p id="divide-result"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compare Section -->
+            <section id="compare" class="dashboard-section">
+                <h2>⚖️ Compare Units</h2>
+                <div class="operations-grid">
+                    <div class="operation-card">
+                        <h3>Compare Two Values</h3>
+                        <div class="operation-form">
+                            <div class="form-group">
+                                <label>Measurement Type</label>
+                                <select id="compare-type" onchange="updateUnitOptions('compare')">
+                                    <option value="length">Length</option>
+                                    <option value="weight">Weight</option>
+                                    <option value="temperature">Temperature</option>
+                                    <option value="volume">Volume</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Value 1</label>
+                                    <input type="number" id="compare-value1" placeholder="Enter first value" step="0.01">
+                                </div>
+                                <div class="form-group">
+                                    <label>Unit</label>
+                                    <select id="compare-unit1"></select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Value 2</label>
+                                    <input type="number" id="compare-value2" placeholder="Enter second value" step="0.01">
+                                </div>
+                                <div class="form-group">
+                                    <label>Unit</label>
+                                    <select id="compare-unit2"></select>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="calculateCompare()">Compare</button>
+                            <div class="result">
+                                <p id="compare-result"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Convert Section -->
+            <section id="convert" class="dashboard-section">
+                <h2>🔄 Unit Conversion</h2>
+                
+                <div class="operations-grid">
+                    <!-- Length Conversion -->
+                    <div class="operation-card">
+                        <h3>📏 Length Conversion</h3>
+                        <div class="operation-form">
+                            <div class="form-group">
+                                <label>Value</label>
+                                <input type="number" class="length-value" placeholder="Enter value" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>From Unit</label>
+                                <select class="length-from-unit">
+                                    <option value="meter">Meter (m)</option>
+                                    <option value="centimeter">Centimeter (cm)</option>
+                                    <option value="kilometer">Kilometer (km)</option>
+                                    <option value="inch">Inch (in)</option>
+                                    <option value="foot">Foot (ft)</option>
+                                    <option value="yard">Yard (yd)</option>
+                                    <option value="mile">Mile (mi)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>To Unit</label>
+                                <select class="length-to-unit">
+                                    <option value="meter">Meter (m)</option>
+                                    <option value="centimeter">Centimeter (cm)</option>
+                                    <option value="kilometer">Kilometer (km)</option>
+                                    <option value="inch">Inch (in)</option>
+                                    <option value="foot">Foot (ft)</option>
+                                    <option value="yard">Yard (yd)</option>
+                                    <option value="mile">Mile (mi)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" onclick="convertLength()">Convert</button>
+                            <div class="result">
+                                <p id="length-result"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weight Conversion -->
+                    <div class="operation-card">
+                        <h3>⚖️ Weight Conversion</h3>
+                        <div class="operation-form">
+                            <div class="form-group">
+                                <label>Value</label>
+                                <input type="number" class="weight-value" placeholder="Enter value" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>From Unit</label>
+                                <select class="weight-from-unit">
+                                    <option value="kilogram">Kilogram (kg)</option>
+                                    <option value="gram">Gram (g)</option>
+                                    <option value="milligram">Milligram (mg)</option>
+                                    <option value="pound">Pound (lb)</option>
+                                    <option value="ounce">Ounce (oz)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>To Unit</label>
+                                <select class="weight-to-unit">
+                                    <option value="kilogram">Kilogram (kg)</option>
+                                    <option value="gram">Gram (g)</option>
+                                    <option value="milligram">Milligram (mg)</option>
+                                    <option value="pound">Pound (lb)</option>
+                                    <option value="ounce">Ounce (oz)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" onclick="convertWeight()">Convert</button>
+                            <div class="result">
+                                <p id="weight-result"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Temperature Conversion -->
+                    <div class="operation-card">
+                        <h3>🌡️ Temperature Conversion</h3>
+                        <div class="operation-form">
+                            <div class="form-group">
+                                <label>Value</label>
+                                <input type="number" class="temperature-value" placeholder="Enter value" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>From Unit</label>
+                                <select class="temperature-from-unit">
+                                    <option value="celsius">Celsius (°C)</option>
+                                    <option value="fahrenheit">Fahrenheit (°F)</option>
+                                    <option value="kelvin">Kelvin (K)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>To Unit</label>
+                                <select class="temperature-to-unit">
+                                    <option value="celsius">Celsius (°C)</option>
+                                    <option value="fahrenheit">Fahrenheit (°F)</option>
+                                    <option value="kelvin">Kelvin (K)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" onclick="convertTemperature()">Convert</button>
+                            <div class="result">
+                                <p id="temperature-result"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Volume Conversion -->
+                    <div class="operation-card">
+                        <h3>💧 Volume Conversion</h3>
+                        <div class="operation-form">
+                            <div class="form-group">
+                                <label>Value</label>
+                                <input type="number" class="volume-value" placeholder="Enter value" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>From Unit</label>
+                                <select class="volume-from-unit">
+                                    <option value="liter">Liter (L)</option>
+                                    <option value="milliliter">Milliliter (mL)</option>
+                                    <option value="gallon">Gallon (gal)</option>
+                                    <option value="cup">Cup</option>
+                                    <option value="tablespoon">Tablespoon (tbsp)</option>
+                                    <option value="teaspoon">Teaspoon (tsp)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>To Unit</label>
+                                <select class="volume-to-unit">
+                                    <option value="liter">Liter (L)</option>
+                                    <option value="milliliter">Milliliter (mL)</option>
+                                    <option value="gallon">Gallon (gal)</option>
+                                    <option value="cup">Cup</option>
+                                    <option value="tablespoon">Tablespoon (tbsp)</option>
+                                    <option value="teaspoon">Teaspoon (tsp)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" onclick="convertVolume()">Convert</button>
+                            <div class="result">
+                                <p id="volume-result"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="history" class="dashboard-section">
+                <h2>Conversion History</h2>
+                <div class="history-container">
+                    <div id="history-list" class="history-list">
+                        <p class="no-history">No conversion history yet. Start converting!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Guest Access Warning -->
+            <div id="guest-warning" class="guest-warning" style="display:none;">
+                <p>⚠️ You're browsing as a guest. <a href="#" onclick="goToLogin()">Login</a> to access history and save your conversions.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
