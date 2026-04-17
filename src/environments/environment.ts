@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:5263'
+  apiUrl: 'https://quantitymeasurementapp-aia2.onrender.com'
 };
