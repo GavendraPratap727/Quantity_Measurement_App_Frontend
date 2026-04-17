@@ -1,0 +1,127 @@
+<div class="auth-page">
+  <div class="auth-container">
+    <div class="auth-box">
+      <div class="logo-center">⚖️ QuantityMeasure</div>
+
+      <!-- Login Form -->
+      <div [class.active]="activeForm === 'login'" class="auth-form">
+        <h2>Login</h2>
+        <form [formGroup]="loginForm" (ngSubmit)="handleLogin()">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input
+              type="email"
+              id="login-email"
+              formControlName="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input
+              type="password"
+              id="login-password"
+              formControlName="password"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary btn-full"
+            [disabled]="isLoading || loginForm.invalid"
+          >
+            {{ isLoading ? 'Logging in...' : 'Login' }}
+          </button>
+        </form>
+        <p class="form-switch">
+          Don't have an account?
+          <a href="javascript:void(0)" (click)="switchForm('signup')">Sign Up</a>
+        </p>
+        <p class="divider">OR</p>
+        <button
+          type="button"
+          class="btn btn-secondary btn-full"
+          (click)="loginAsGuest()"
+          [disabled]="isLoading"
+        >
+          Continue as Guest
+        </button>
+        <div class="message" [ngClass]="loginMessageType" *ngIf="loginMessage">
+          {{ loginMessage }}
+        </div>
+      </div>
+
+      <!-- Signup Form -->
+      <div [class.active]="activeForm === 'signup'" class="auth-form">
+        <h2>Sign Up</h2>
+        <form [formGroup]="signupForm" (ngSubmit)="handleSignup()">
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <input
+              type="text"
+              id="signup-name"
+              formControlName="name"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input
+              type="email"
+              id="signup-email"
+              formControlName="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input
+              type="password"
+              id="signup-password"
+              formControlName="password"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="signup-confirm-password">Confirm Password</label>
+            <input
+              type="password"
+              id="signup-confirm-password"
+              formControlName="confirmPassword"
+              placeholder="Confirm your password"
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary btn-full"
+            [disabled]="isLoading || signupForm.invalid"
+          >
+            {{ isLoading ? 'Creating account...' : 'Sign Up' }}
+          </button>
+        </form>
+        <p class="form-switch">
+          Already have an account?
+          <a href="javascript:void(0)" (click)="switchForm('login')">Login</a>
+        </p>
+        <p class="divider">OR</p>
+        <button
+          type="button"
+          class="btn btn-secondary btn-full"
+          (click)="loginAsGuest()"
+          [disabled]="isLoading"
+        >
+          Continue as Guest
+        </button>
+        <div class="message" [ngClass]="signupMessageType" *ngIf="signupMessage">
+          {{ signupMessage }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
