@@ -1,0 +1,490 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="logo">⚖️ QuantityMeasure</div>
+    <div class="nav-actions">
+      <span class="user-info">{{ currentUser?.name }}</span>
+      <button class="btn btn-secondary btn-small" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="dashboard-container">
+  <div class="dashboard-sidebar">
+    <ul class="sidebar-menu">
+      <li>
+        <a
+          href="javascript:void(0)"
+          class="menu-item"
+          [class.active]="activeTab === 'add'"
+          (click)="switchTab('add')"
+        >
+          ➕ Add
+        </a>
+      </li>
+      <li>
+        <a
+          href="javascript:void(0)"
+          class="menu-item"
+          [class.active]="activeTab === 'subtract'"
+          (click)="switchTab('subtract')"
+        >
+          ➖ Subtract
+        </a>
+      </li>
+      <li>
+        <a
+          href="javascript:void(0)"
+          class="menu-item"
+          [class.active]="activeTab === 'divide'"
+          (click)="switchTab('divide')"
+        >
+          ➗ Divide
+        </a>
+      </li>
+      <li>
+        <a
+          href="javascript:void(0)"
+          class="menu-item"
+          [class.active]="activeTab === 'compare'"
+          (click)="switchTab('compare')"
+        >
+          ⚖️ Compare
+        </a>
+      </li>
+      <li>
+        <a
+          href="javascript:void(0)"
+          class="menu-item"
+          [class.active]="activeTab === 'convert'"
+          (click)="switchTab('convert')"
+        >
+          🔄 Convert
+        </a>
+      </li>
+      <li>
+        <a
+          href="javascript:void(0)"
+          class="menu-item"
+          [class.active]="activeTab === 'history'"
+          (click)="switchTab('history')"
+          [style.opacity]="currentUser?.isGuest ? '0.5' : '1'"
+          [style.cursor]="currentUser?.isGuest ? 'not-allowed' : 'pointer'"
+        >
+          📊 History
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="dashboard-content">
+    <!-- Add Section -->
+    <section class="dashboard-section" [class.active]="activeTab === 'add'">
+      <h2>➕ Add Units</h2>
+      <div class="operations-grid">
+        <div class="operation-card">
+          <h3>Add Two Values</h3>
+          <form [formGroup]="addForm" class="operation-form">
+            <div class="form-group">
+              <label>Measurement Type</label>
+              <select formControlName="type" (change)="updateUnitOptions(addForm, 'type')">
+                <option value="length">Length</option>
+                <option value="weight">Weight</option>
+                <option value="temperature">Temperature</option>
+                <option value="volume">Volume</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Value 1</label>
+                <input type="number" formControlName="value1" placeholder="Enter value" step="0.01" />
+              </div>
+              <div class="form-group">
+                <label>Unit</label>
+                <select formControlName="unit1">
+                  <option *ngFor="let unit of unitOptions[addForm.get('type')?.value || 'length']" [value]="unit.value">
+                    {{ unit.label }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Value 2</label>
+                <input type="number" formControlName="value2" placeholder="Enter value" step="0.01" />
+              </div>
+              <div class="form-group">
+                <label>Unit</label>
+                <select formControlName="unit2">
+                  <option *ngFor="let unit of unitOptions[addForm.get('type')?.value || 'length']" [value]="unit.value">
+                    {{ unit.label }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Result Unit</label>
+              <select formControlName="resultUnit">
+                <option *ngFor="let unit of unitOptions[addForm.get('type')?.value || 'length']" [value]="unit.value">
+                  {{ unit.label }}
+                </option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" (click)="calculateAdd()" [disabled]="isLoading">
+              {{ isLoading ? 'Calculating...' : 'Add' }}
+            </button>
+            <div class="result" *ngIf="addResult">
+              <p>{{ addResult }}</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtract Section -->
+    <section class="dashboard-section" [class.active]="activeTab === 'subtract'">
+      <h2>➖ Subtract Units</h2>
+      <div class="operations-grid">
+        <div class="operation-card">
+          <h3>Subtract Two Values</h3>
+          <form [formGroup]="subtractForm" class="operation-form">
+            <div class="form-group">
+              <label>Measurement Type</label>
+              <select formControlName="type" (change)="updateUnitOptions(subtractForm, 'type')">
+                <option value="length">Length</option>
+                <option value="weight">Weight</option>
+                <option value="temperature">Temperature</option>
+                <option value="volume">Volume</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Value 1</label>
+                <input type="number" formControlName="value1" placeholder="Enter value" step="0.01" />
+              </div>
+              <div class="form-group">
+                <label>Unit</label>
+                <select formControlName="unit1">
+                  <option *ngFor="let unit of unitOptions[subtractForm.get('type')?.value || 'length']" [value]="unit.value">
+                    {{ unit.label }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Value 2</label>
+                <input type="number" formControlName="value2" placeholder="Enter value" step="0.01" />
+              </div>
+              <div class="form-group">
+                <label>Unit</label>
+                <select formControlName="unit2">
+                  <option *ngFor="let unit of unitOptions[subtractForm.get('type')?.value || 'length']" [value]="unit.value">
+                    {{ unit.label }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Result Unit</label>
+              <select formControlName="resultUnit">
+                <option *ngFor="let unit of unitOptions[subtractForm.get('type')?.value || 'length']" [value]="unit.value">
+                  {{ unit.label }}
+                </option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" (click)="calculateSubtract()" [disabled]="isLoading">
+              {{ isLoading ? 'Calculating...' : 'Subtract' }}
+            </button>
+            <div class="result" *ngIf="subtractResult">
+              <p>{{ subtractResult }}</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divide Section -->
+    <section class="dashboard-section" [class.active]="activeTab === 'divide'">
+      <h2>➗ Divide Units</h2>
+      <div class="operations-grid">
+        <div class="operation-card">
+          <h3>Divide Two Values</h3>
+          <form [formGroup]="divideForm" class="operation-form">
+            <div class="form-group">
+              <label>Measurement Type</label>
+              <select formControlName="type" (change)="updateUnitOptions(divideForm, 'type')">
+                <option value="length">Length</option>
+                <option value="weight">Weight</option>
+                <option value="temperature">Temperature</option>
+                <option value="volume">Volume</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Value 1</label>
+                <input type="number" formControlName="value1" placeholder="Enter value" step="0.01" />
+              </div>
+              <div class="form-group">
+                <label>Unit</label>
+                <select formControlName="unit1">
+                  <option *ngFor="let unit of unitOptions[divideForm.get('type')?.value || 'length']" [value]="unit.value">
+                    {{ unit.label }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Value 2</label>
+                <input type="number" formControlName="value2" placeholder="Enter value" step="0.01" />
+              </div>
+              <div class="form-group">
+                <label>Unit</label>
+                <select formControlName="unit2">
+                  <option *ngFor="let unit of unitOptions[divideForm.get('type')?.value || 'length']" [value]="unit.value">
+                    {{ unit.label }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" (click)="calculateDivide()" [disabled]="isLoading">
+              {{ isLoading ? 'Calculating...' : 'Divide' }}
+            </button>
+            <div class="result" *ngIf="divideResult">
+              <p>{{ divideResult }}</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare Section -->
+    <section class="dashboard-section" [class.active]="activeTab === 'compare'">
+      <h2>⚖️ Compare Units</h2>
+      <div class="operations-grid">
+        <div class="operation-card">
+          <h3>Compare Two Values</h3>
+          <form [formGroup]="compareForm" class="operation-form">
+            <div class="form-group">
+              <label>Measurement Type</label>
+              <select formControlName="type" (change)="updateUnitOptions(compareForm, 'type')">
+                <option value="length">Length</option>
+                <option value="weight">Weight</option>
+                <option value="temperature">Temperature</option>
+                <option value="volume">Volume</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Value 1</label>
+                <input type="number" formControlName="value1" placeholder="Enter value" step="0.01" />
+              </div>
+              <div class="form-group">
+                <label>Unit</label>
+                <select formControlName="unit1">
+                  <option *ngFor="let unit of unitOptions[compareForm.get('type')?.value || 'length']" [value]="unit.value">
+                    {{ unit.label }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Value 2</label>
+                <input type="number" formControlName="value2" placeholder="Enter value" step="0.01" />
+              </div>
+              <div class="form-group">
+                <label>Unit</label>
+                <select formControlName="unit2">
+                  <option *ngFor="let unit of unitOptions[compareForm.get('type')?.value || 'length']" [value]="unit.value">
+                    {{ unit.label }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" (click)="calculateCompare()" [disabled]="isLoading">
+              {{ isLoading ? 'Comparing...' : 'Compare' }}
+            </button>
+            <div class="result" *ngIf="compareResult">
+              <p>{{ compareResult }}</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Convert Section -->
+    <section class="dashboard-section" [class.active]="activeTab === 'convert'">
+      <h2>🔄 Convert Units</h2>
+      <div class="operations-grid">
+        <!-- Length Conversion -->
+        <div class="operation-card">
+          <h3>📏 Length Conversion</h3>
+          <form [formGroup]="convertForm" class="operation-form">
+            <div class="form-group">
+              <label>Value</label>
+              <input type="number" formControlName="lengthValue" placeholder="Enter value" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label>From Unit</label>
+              <select formControlName="lengthFromUnit">
+                <option *ngFor="let unit of unitOptions['length']" [value]="unit.value">
+                  {{ unit.label }}
+                </option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>To Unit</label>
+              <select formControlName="lengthToUnit">
+                <option *ngFor="let unit of unitOptions['length']" [value]="unit.value">
+                  {{ unit.label }}
+                </option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" (click)="convertLength()" [disabled]="isLoading">
+              {{ isLoading ? 'Converting...' : 'Convert' }}
+            </button>
+            <div class="result" *ngIf="convertLengthResult">
+              <p>{{ convertLengthResult }}</p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Weight Conversion -->
+        <div class="operation-card">
+          <h3>⚖️ Weight Conversion</h3>
+          <form [formGroup]="convertForm" class="operation-form">
+            <div class="form-group">
+              <label>Value</label>
+              <input type="number" formControlName="weightValue" placeholder="Enter value" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label>From Unit</label>
+              <select formControlName="weightFromUnit">
+                <option *ngFor="let unit of unitOptions['weight']" [value]="unit.value">
+                  {{ unit.label }}
+                </option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>To Unit</label>
+              <select formControlName="weightToUnit">
+                <option *ngFor="let unit of unitOptions['weight']" [value]="unit.value">
+                  {{ unit.label }}
+                </option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" (click)="convertWeight()" [disabled]="isLoading">
+              {{ isLoading ? 'Converting...' : 'Convert' }}
+            </button>
+            <div class="result" *ngIf="convertWeightResult">
+              <p>{{ convertWeightResult }}</p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Temperature Conversion -->
+        <div class="operation-card">
+          <h3>🌡️ Temperature Conversion</h3>
+          <form [formGroup]="convertForm" class="operation-form">
+            <div class="form-group">
+              <label>Value</label>
+              <input type="number" formControlName="temperatureValue" placeholder="Enter value" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label>From Unit</label>
+              <select formControlName="temperatureFromUnit">
+                <option *ngFor="let unit of unitOptions['temperature']" [value]="unit.value">
+                  {{ unit.label }}
+                </option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>To Unit</label>
+              <select formControlName="temperatureToUnit">
+                <option *ngFor="let unit of unitOptions['temperature']" [value]="unit.value">
+                  {{ unit.label }}
+                </option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" (click)="convertTemperature()" [disabled]="isLoading">
+              {{ isLoading ? 'Converting...' : 'Convert' }}
+            </button>
+            <div class="result" *ngIf="convertTemperatureResult">
+              <p>{{ convertTemperatureResult }}</p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Volume Conversion -->
+        <div class="operation-card">
+          <h3>💧 Volume Conversion</h3>
+          <form [formGroup]="convertForm" class="operation-form">
+            <div class="form-group">
+              <label>Value</label>
+              <input type="number" formControlName="volumeValue" placeholder="Enter value" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label>From Unit</label>
+              <select formControlName="volumeFromUnit">
+                <option *ngFor="let unit of unitOptions['volume']" [value]="unit.value">
+                  {{ unit.label }}
+                </option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>To Unit</label>
+              <select formControlName="volumeToUnit">
+                <option *ngFor="let unit of unitOptions['volume']" [value]="unit.value">
+                  {{ unit.label }}
+                </option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" (click)="convertVolume()" [disabled]="isLoading">
+              {{ isLoading ? 'Converting...' : 'Convert' }}
+            </button>
+            <div class="result" *ngIf="convertVolumeResult">
+              <p>{{ convertVolumeResult }}</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="dashboard-section" [class.active]="activeTab === 'history'">
+      <h2>📊 Conversion History</h2>
+      <div class="history-container">
+        <div class="history-list" *ngIf="history && history.length > 0; else noHistory">
+          <div class="history-item" *ngFor="let item of history">
+            <div class="history-details">
+              <div class="history-title">{{ item.operation }}</div>
+              <div class="history-description">
+                {{ item.firstValue }} {{ item.firstUnit }}
+                <span *ngIf="item.secondValue !== undefined">
+                  vs {{ item.secondValue }} {{ item.secondUnit }}
+                </span>
+              </div>
+              <div class="history-timestamp">{{ item.measurementType }}</div>
+            </div>
+            <div class="history-result">{{ item.result | number: '1.0-4' }}</div>
+          </div>
+        </div>
+        <ng-template #noHistory>
+          <div class="no-history" *ngIf="!currentUser?.isGuest">
+            <p>No conversion history yet. Start converting!</p>
+          </div>
+          <div class="no-history" *ngIf="currentUser?.isGuest">
+            <p>🔒 Please log in to view your conversion history.</p>
+            <p>As a guest, you can perform all operations, but history is only saved for logged-in users.</p>
+          </div>
+        </ng-template>
+      </div>
+    </section>
+
+    <!-- Guest Warning -->
+    <div class="guest-warning" *ngIf="currentUser?.isGuest">
+      <p>⚠️ You're browsing as a guest. <a href="javascript:void(0)" (click)="logout()">Login</a> to access history and save your conversions.</p>
+    </div>
+  </div>
+</div>
