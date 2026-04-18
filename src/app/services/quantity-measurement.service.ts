@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AuthService } from './auth.service';
+import { environment } from '../../environments/environment';
 
 export interface QuantityDTO {
   Value: number;
@@ -28,7 +29,7 @@ export interface CompareRequest {
   providedIn: 'root'
 })
 export class QuantityMeasurementService {
-  private apiBaseUrl = 'http://localhost:5263';
+  private apiBaseUrl = environment.apiUrl;
 
   constructor(private http: HttpClient, private authService: AuthService) {}
 
